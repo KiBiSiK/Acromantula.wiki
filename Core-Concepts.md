@@ -23,7 +23,10 @@ transaction {
 }
 ```
 
-This has one negative side-effect: If a plugin or tool accesses the database while a user changes the active workspace, the plugin or tool with transparently switch to the new database as soon as it starts a new transaction. This will obviously lead to bugs and potentially instable database contents. A solution for this has not been found yet.
+This has one negative side-effect: If a plugin or tool accesses the database while a user changes the active workspace, the plugin or tool will transparently switch to the new database as soon as it starts a new transaction. This will obviously lead to bugs and potentially instable database contents. A solution for this has not been found yet.
 
 
+# Client-Server Architecture
+Acromantula does not provide a front-end beyond the debug console. However, it exposes an RPC server based on [protobuf](https://developers.google.com/protocol-buffers/) files and [gRPC](https://grpc.io/) on port 26666. This allows a front-end application to interact with the server in a convenient and efficient way, potentially even over a network. 
 
+The RPC documentation can be found [here](actually nowhere)
