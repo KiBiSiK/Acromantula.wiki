@@ -57,5 +57,5 @@ The `import.proto` service provides procedures for importing files into the work
 The `export.proto` service provides procedures for exporting files from the workspace. It offers a list of available exporters and preferred file extensions associated with each exporter. By default, acromantula can export a file unchanged or zip-compressed. Plugins can add their own exporters.
 
 #### Endpoints
-* `getExporters` returns a list of available exporter strategies and their preferred file extension (if any)
+* `getExporters` returns a list of available exporter strategies and their preferred file extension (if any), as well as a list of archive types that are supported by an exporter. If the list is empty, the exporter can export any file or directory.
 * `exportFile` exports a file or file tree with the given exporter to a target path.
