@@ -29,4 +29,4 @@ This has one negative side-effect: If a plugin or tool accesses the database whi
 # Client-Server Architecture
 Acromantula does not provide a front-end beyond the debug console. However, it exposes an RPC server based on [protobuf](https://developers.google.com/protocol-buffers/) files and [gRPC](https://grpc.io/) on port 26666. This allows a front-end application to interact with the server in a convenient and efficient way, potentially even over a network. 
 
-The RPC documentation can be found [here](actually nowhere)
+The RPC documentation can be found [here](https://github.com/KiBiSiK/Acromantula/wiki/API)
