@@ -30,3 +30,14 @@ This has one negative side-effect: If a plugin or tool accesses the database whi
 Acromantula does not provide a front-end beyond the debug console. However, it exposes an RPC server based on [protobuf](https://developers.google.com/protocol-buffers/) files and [gRPC](https://grpc.io/) on port 26666. This allows a front-end application to interact with the server in a convenient and efficient way, potentially even over a network. 
 
 The RPC documentation can be found [here](https://github.com/KiBiSiK/Acromantula/wiki/API)
+
+# Features
+Acromantula defines a set of Features (like Importing, Exporting, Mapping, Viewing, ...). Those features are exposed to the RPC API and thus known and available to the front-end. All features are extensible through interfaces. Plugins are not supposed to add more features, just provide feature extensions (like new importing strategies, exporting strategies, conversion strategies, etc). This way, the GUI and the application know what features exist and how to interact with them, but plugins can provide unique and complex implementations for a wide range of file types.
+
+All features are implemented in a module called `Features` which can be found in its own folder in the repository. They all have their own facade for interfacing (for example `ImporterFeature` for importing files), and usually their own protobuf service for interaction with the front-end. Features are not decoupled, so whenever a feature is called, it may call other features to perform some work. For example, when importing a file, the Importer will call the Mapper to generate mappings for the imported file automatically.
+
+
+# Plugins
+Acromantula is heavily designed for extensibility. All implementations regarding actual file types are done in plugins. Those plugins register their implementations of different features (see above) at the respective feature facades and optionally register some tables at the database.
+
+More documentation on plugins pending
